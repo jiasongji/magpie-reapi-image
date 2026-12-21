@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-node:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        run: node --check index.mjs src/*.mjs test/*.mjs
+      - name: Run unit & adversarial tests
+        run: npm run test:unit
+      - name: Personal path & secret hygiene check
+        run: |
+          if grep -rnE "(/Users/[a-zA-Z0-9._-]+|reapi_sk_|sk-[A-Za-z0-9]{20,})" index.mjs src/ test/ README.md README.en.md SECURITY.md package.json; then
+            echo "Found forbidden personal path or secret pattern!"
+            exit 1
+          fi
+      - name: npm pack & ESM smoke test
+        run: |
+          PACK_FILE=$(npm pack --silent)
+          TMP_DIR=$(mktemp -d)
+          tar -xzf "$PACK_FILE" -C "$TMP_DIR"
+          node --input-type=module -e '
+            import assert from "node:assert/strict"
+            import pluginDefault, { ReapiImagePlugin } from "'"$TMP_DIR"'/package/index.mjs"
+            assert.equal(pluginDefault, ReapiImagePlugin)
+            const hooks = await pluginDefault({})
+            assert.equal(hooks.auth.provider, "reapi")
+            assert.ok(hooks.tool.reapi_image)
+            assert.ok(hooks.tool.reapi_image_task)
+            assert.ok(hooks.tool.reapi_image_models)
+            const cfg = {}
+            await hooks.config(cfg)
+            assert.equal(Object.keys(cfg.provider.reapi.models).length, 44)
+          '
+          rm -rf "$TMP_DIR" "$PACK_FILE"
+
+  test-bun:
+    name: Bun Runtime
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Run unit & adversarial tests under Bun
+        run: bun test test/catalog.test.mjs test/validate.test.mjs test/openai.test.mjs test/reapi.test.mjs test/plugin.test.mjs test/adversarial.test.mjs

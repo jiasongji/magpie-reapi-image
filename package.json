@@ -1,0 +1,62 @@
+{
+  "name": "magpie-reapi-image",
+  "version": "0.1.0",
+  "description": "Magpie provider plugin for all reAPI image generation models (GPT Image 2.6/2.5/2, Nano Banana 3/2.1, Gemini Image, Seedream 5.5, FLUX 3/2, Qwen Image 3.0, Wan 2.7, Imagen 4, Grok Imagine 2.0, Midjourney, Kling, MiniMax, MAI, Muse, Z-Image) with an Official-Only toggle, exact 4K/SVG/GIF support, live balance, and storage-agnostic URL edits.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "src/",
+    "README.md",
+    "README.en.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode-plugin",
+    "provider",
+    "reapi",
+    "image-generation",
+    "gpt-image-2.6",
+    "nano-banana-3",
+    "seedream",
+    "flux-3",
+    "qwen-image",
+    "midjourney",
+    "svg",
+    "gif"
+  ],
+  "license": "MIT",
+  "author": "jiasongji",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiasongji/magpie-reapi-image.git"
+  },
+  "homepage": "https://github.com/jiasongji/magpie-reapi-image#readme",
+  "bugs": {
+    "url": "https://github.com/jiasongji/magpie-reapi-image/issues"
+  },
+  "engines": {
+    "node": ">=20.3.0",
+    "magpie": ">=0.1.5000"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:unit": "node --test test/catalog.test.mjs test/validate.test.mjs test/reapi.test.mjs test/openai.test.mjs test/plugin.test.mjs test/adversarial.test.mjs",
+    "test:sandbox": "bash test/sandbox-magpie.sh"
+  },
+  "magpie": {
+    "name": "reAPI (Image Generation)",
+    "summary": {
+      "en": "All reAPI image models (GPT Image 2.6, Nano Banana 3, Seedream 5.5, FLUX 3, Qwen 3, Midjourney…) with Official-Only filter, 4K/SVG/GIF, live balance, and URL edits",
+      "zh": "接入 reAPI 全部生图模型（GPT Image 2.6、Nano Banana 3、Seedream 5.5、FLUX 3、Qwen 3、Midjourney 等），默认勾选仅官方与直连通道，支持 4K/SVG/GIF、实时余额与 URL 图生图"
+    },
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIyIiB5MT0iMiIgeDI9IjIyIiB5Mj0iMjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjU5RTBCIi8+PHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNFQTU4MEMiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3QzNBRUQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHJ4PSI2IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTEyIDVsMS43IDQuM0wxOCAxMWwtNC4zIDEuN0wxMiAxN2wtMS43LTQuM0w2IDExbDQuMy0xLjdMMTIgNXoiIGZpbGw9IiNGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMSkiLz48L3N2Zz4=",
+    "maxConcurrency": 8
+  }
+}
